@@ -4,8 +4,8 @@ import { SmoothScroll } from "@/components/SmoothScroll/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Spark Digital",
-  description: "Minimalist Swiss editorial agency.",
+  title: "Khushi Mordiya",
+  description: "Full-Stack Developer",
 };
 
 export default function RootLayout({
