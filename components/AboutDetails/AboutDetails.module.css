@@ -1,0 +1,150 @@
+.section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background-color: var(--bg);
+  padding: 100px 40px;
+  border-top: 1px solid var(--grid-line);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 9vh, 100px);
+}
+
+/* Top Row: Portrait Left + Bio Right */
+.topGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.portraitWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.orangeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #d95d39;
+  display: inline-block;
+}
+
+.portraitBox {
+  width: 176px;
+  height: 176px;
+  background-color: #e6d5bd;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.portraitImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.bioWrap {
+  padding-top: 14px;
+}
+
+.bio {
+  font-size: 2rem;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #080808;
+}
+
+/* Bottom Row: 3-Column Metrics */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.metricValue {
+  font-size: 6.5rem;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #080808;
+}
+
+.metricLabel {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Smooth Reveal Animation */
+.revealItem {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible .revealItem {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay1 {
+  transition-delay: 0.12s;
+}
+
+.delay2 {
+  transition-delay: 0.24s;
+}
+
+.delay3 {
+  transition-delay: 0.38s;
+}
+
+.delay4 {
+  transition-delay: 0.52s;
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 72px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 20px;
+    gap: 48px;
+  }
+
+  .topGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .bioWrap {
+    padding-top: 0;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

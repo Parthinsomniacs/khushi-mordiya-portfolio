@@ -1,0 +1,47 @@
+.reveal {
+  overflow: hidden;
+  clip-path: var(--shut, inset(100% 0 0 0));
+  transition-property: clip-path, opacity;
+  transition-duration: var(--out, 600ms);
+  transition-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+.reveal[data-state="open"] {
+  clip-path: inset(0 0 0 0);
+  transition-duration: var(--in, 1400ms);
+  transition-timing-function: var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  transform: scale(var(--zoom, 1.25));
+  transition-property: transform;
+  transition-duration: var(--out, 600ms);
+  transition-timing-function: linear;
+  will-change: transform;
+}
+
+.reveal[data-state="open"] .inner {
+  transform: scale(1);
+  transition-duration: var(--settle, 1820ms);
+  transition-timing-function: var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    transition-duration: 150ms;
+    transition-timing-function: linear;
+  }
+
+  .reveal[data-state="open"] {
+    opacity: 1;
+  }
+
+  .inner {
+    transform: scale(1);
+    transition: none;
+  }
+}

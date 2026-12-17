@@ -1,0 +1,299 @@
+.section {
+  height: 200vw;
+  width: 100%;
+  position: relative;
+}
+
+.stickyWrap {
+  height: 100vh;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  padding-top: 10%;
+  overflow: hidden;
+}
+
+.slider {
+  margin-right: 2vw;
+  display: flex;
+  height: 30vw;
+  width: 240vw;
+  align-items: center;
+  gap: 5vw;
+  padding-inline: 5vw;
+}
+
+.imageBox {
+  height: 100%;
+  width: 30vw;
+  overflow: hidden;
+  border-radius: 1vw;
+  flex-shrink: 0;
+}
+
+.image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trackArea {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.centerAxis {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  height: fit-content;
+}
+
+.axisDot {
+  height: 0.8vw;
+  width: 0.8vw;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.axisLine {
+  height: 1px;
+  width: 0%;
+  border-radius: 999px;
+}
+
+.topRow {
+  display: flex;
+  height: 50%;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5vw;
+}
+
+.titleCol {
+  height: 100%;
+  width: 20%;
+  padding-top: 2vw;
+  flex-shrink: 0;
+}
+
+.mainTitle {
+  width: 80%;
+  font-size: 3vw;
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.topItems {
+  width: 100%;
+  display: flex;
+  height: 100%;
+  column-gap: 15vw;
+}
+
+.topItem {
+  position: relative;
+  height: 100%;
+  width: 30vw;
+  padding-inline: 3vw;
+  flex-shrink: 0;
+}
+
+.stemWrapTop {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  top: 0;
+}
+
+.dot {
+  width: 1vw;
+  height: 1vw;
+  transform: translateX(-50%);
+  position: relative;
+  border-radius: 999px;
+}
+
+.stemTop {
+  height: calc(100% - 1vw);
+  width: 1px;
+  transform-origin: bottom bottom;
+  border-radius: 999px;
+}
+
+.topText {
+  margin-top: -1vw;
+  display: flex;
+  flex-direction: column;
+  gap: 1vw;
+}
+
+.itemTitle {
+  font-size: 2.3vw;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.itemDesc {
+  width: 90%;
+  font-size: 1.35vw;
+  line-height: 1.2;
+}
+
+.bottomRow {
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.periodCol {
+  width: 34%;
+  padding-top: 2vw;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.periodText {
+  font-size: 1.65vw;
+  line-height: 1;
+}
+
+.bottomItems {
+  width: 100%;
+  display: flex;
+  height: 100%;
+  column-gap: 20vw;
+  margin-left: 7vw;
+}
+
+.bottomItem {
+  position: relative;
+  height: 100%;
+  width: 28vw;
+  padding-inline: 3vw;
+  flex-shrink: 0;
+}
+
+.stemWrapBottom {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.stemBottom {
+  height: calc(100% - 1vw);
+  transform-origin: top top;
+  width: 1px;
+  border-radius: 999px;
+}
+
+.bottomText {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1vw;
+}
+
+@media (max-width: 600px) {
+  .section {
+    height: 400vh;
+  }
+
+  .stickyWrap {
+    top: 5%;
+  }
+
+  .slider {
+    height: 80vh;
+    width: 800vw;
+    padding-inline: 7vw;
+  }
+
+  .imageBox {
+    height: 65vw;
+    width: 85vw;
+    border-radius: 5vw;
+  }
+
+  .axisDot {
+    height: 2vw;
+    width: 2vw;
+  }
+
+  .titleCol {
+    height: fit-content;
+    padding-top: 5vw;
+  }
+
+  .mainTitle {
+    font-size: 8.5vw;
+  }
+
+  .topItems {
+    column-gap: 40vw;
+  }
+
+  .topItem {
+    display: flex;
+    width: 70vw;
+    flex-direction: column;
+    padding-inline: 7vw;
+  }
+
+  .dot {
+    width: 2.5vw;
+    height: 2.5vw;
+  }
+
+  .topText {
+    margin-top: -2vw;
+  }
+
+  .itemTitle {
+    font-size: 6.4vw;
+  }
+
+  .itemDesc {
+    width: 90%;
+    font-size: 4.4vw;
+  }
+
+  .periodCol {
+    padding-top: 5vw;
+    width: 30%;
+  }
+
+  .periodText {
+    font-size: 4.2vw;
+  }
+
+  .bottomItems {
+    column-gap: 40vw;
+    margin-left: 7vw;
+  }
+
+  .bottomItem {
+    width: 70vw;
+    padding-inline: 7vw;
+  }
+
+  .stemBottom {
+    height: 100%;
+  }
+}

@@ -1,0 +1,34 @@
+.mask {
+  display: block;
+  overflow: hidden;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+}
+
+.line {
+  display: block;
+  transform: translateY(125%);
+  transition-property: transform, opacity;
+  transition-duration: var(--out, 500ms);
+  transition-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
+  will-change: transform;
+}
+
+.line[data-state="open"] {
+  transform: translateY(0);
+  transition-duration: var(--in, 1100ms);
+  transition-timing-function: var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transform: translateY(0);
+    opacity: 0;
+    transition-duration: 150ms;
+    transition-timing-function: linear;
+  }
+
+  .line[data-state="open"] {
+    opacity: 1;
+  }
+}

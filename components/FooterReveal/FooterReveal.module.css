@@ -1,0 +1,254 @@
+.root {
+  position: relative;
+}
+
+.page {
+  position: relative;
+  z-index: 10;
+  background-color: var(--bg);
+  box-shadow: 0 1px 0 var(--grid-line);
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #141414;
+  color: #ffffff;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  will-change: transform;
+}
+
+.contentSlot {
+  flex: 1;
+  min-height: 0;
+  padding: 56px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+/* Top CTA */
+.ctaBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.ctaTitle {
+  font-size: clamp(34px, 4.4vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ctaAccent {
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #d95d39;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #080808;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 13px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ctaBtn:hover {
+  background-color: #d95d39;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* 4-Column Footer Grid */
+.cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 32px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brandName {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.brandDot {
+  color: #d95d39;
+}
+
+.brandBio {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #8a8a86;
+  max-width: 280px;
+}
+
+.brandMeta {
+  font-size: 13px;
+  color: #d95d39;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.pill {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.colTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.colLink {
+  font-size: 14.5px;
+  color: #8a8a86;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.colLink:hover {
+  color: #ffffff;
+}
+
+/* Bottom Bar */
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  color: #8a8a86;
+}
+
+.backTop {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.backTop:hover {
+  color: #d95d39;
+}
+
+/* Wordmark Marquee */
+.wordmarkWrap {
+  flex-shrink: 0;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  font-size: clamp(2.8rem, 7.5vw, 6.2rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+
+.wordmarkTrack {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.wordmarkUnit {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.22em;
+  padding-right: 0.22em;
+}
+
+.wordmarkOutline {
+  color: rgba(255, 255, 255, 0.22);
+  -webkit-text-stroke: 0;
+}
+
+.spark {
+  width: 0.42em;
+  height: 0.42em;
+  flex-shrink: 0;
+  fill: #d95d39;
+}
+
+.shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-color: #141414;
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .footer {
+    position: relative;
+    height: auto !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .contentSlot {
+    padding: 56px 20px 24px;
+  }
+
+  .cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 540px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}

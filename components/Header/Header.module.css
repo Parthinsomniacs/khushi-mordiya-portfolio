@@ -1,0 +1,130 @@
+.header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  background-color: var(--bg);
+  padding-inline: var(--gutter);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: center;
+  height: 68px;
+}
+
+.brandCol {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  user-select: none;
+}
+
+.logoImage {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.navCol {
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+}
+
+.navLink {
+  position: relative;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.navLink:hover {
+  color: var(--muted);
+}
+
+.tick {
+  position: absolute;
+  left: -6px;
+  bottom: -10px;
+  width: 1px;
+  height: 5px;
+  background-color: var(--ink);
+  opacity: 0.45;
+}
+
+/* Thin architectural hairline */
+.hairline {
+  width: 100%;
+  height: 1px;
+  background-color: var(--hairline);
+}
+
+/* Mobile Menu Trigger */
+.menuButton {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+
+/* Mobile Navigation Panel */
+.mobileNav {
+  display: none;
+  flex-direction: column;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--hairline);
+  background-color: var(--bg);
+}
+
+.mobileLink {
+  padding-block: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.mobileLink:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .navCol {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mobileNav {
+    display: flex;
+  }
+}

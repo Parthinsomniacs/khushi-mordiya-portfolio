@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #555553;
+  --grid-line: rgba(17, 17, 17, 0.08);
+  --hairline: rgba(17, 17, 17, 0.22);
+  --gutter: clamp(16px, 2.5vw, 32px);
+  --font-swiss: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-swiss);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Subtle architectural vertical grid lines aligned with the layout */
+.pageGridOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.pageGridCol {
+  border-left: 1px solid var(--grid-line);
+  height: 100%;
+}
+.pageGridCol:first-child {
+  border-left: none;
+}
+
+@media (max-width: 768px) {
+  .pageGridOverlay {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pageGridCol:nth-child(n + 5) {
+    display: none;
+  }
+}

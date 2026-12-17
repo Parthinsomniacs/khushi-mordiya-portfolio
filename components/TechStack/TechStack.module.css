@@ -1,0 +1,196 @@
+.section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background-color: var(--bg);
+  padding: 100px 40px;
+  border-top: 1px solid var(--grid-line);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  margin-bottom: clamp(28px, 4vh, 48px);
+}
+
+.headline {
+  font-size: clamp(40px, 6.2vw, 96px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: #080808;
+  text-transform: uppercase;
+}
+
+/* Row 1: 3 Large Cells */
+.primaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline);
+}
+
+.primaryCell {
+  position: relative;
+  overflow: hidden;
+  height: clamp(190px, 26vh, 280px);
+  background-color: transparent;
+  color: #080808;
+  border: none;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.primaryCell::before,
+.secondaryCell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #080808;
+  transform: translateY(100%);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.primaryCell > *,
+.secondaryCell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.primaryIcon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primaryIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Row 2: 7 Compact Cells */
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-left: 1px solid var(--hairline);
+}
+
+.secondaryCell {
+  position: relative;
+  overflow: hidden;
+  height: clamp(110px, 14vh, 148px);
+  background-color: transparent;
+  color: #080808;
+  border: none;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible .primaryCell,
+.visible .secondaryCell {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.secondaryGrid .secondaryCell {
+  border-bottom: none;
+}
+
+/* Row 3: 8 Integrations Cells */
+.integrationsGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-left: 1px solid var(--hairline);
+}
+
+.secondaryIcon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondaryIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cellLabel {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  transition: opacity 0.25s ease;
+}
+
+/* Active / Hover Sliding State */
+.activeCell {
+  color: #ffffff;
+}
+
+.activeCell::before {
+  transform: translateY(0);
+}
+
+.activeCell .cellLabel {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 72px 40px;
+  }
+
+  .secondaryGrid,
+  .integrationsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 20px;
+  }
+
+  .primaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .primaryCell {
+    height: 160px;
+  }
+
+  .secondaryGrid,
+  .integrationsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
